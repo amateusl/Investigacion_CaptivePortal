@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Wifi - Iniciar Sesión</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="top-bar">
+        <svg class="back-arrow" viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+        <div class="header-title">Gestión hogar</div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="service-card">
+            <div class="modem-header">
+                <div class="modem-title">
+                    <svg class="modem-icon" viewBox="0 0 24 24">
+                        <path d="M2 17h20v2H2zm1.15-4.05L4 11.47l.85 1.48L5.3 12H5l-.85 1.47L3.7 12H3.3l-.85 1.47L2 11.47l.85-1.48L3.3 11h.4l.85-1.47L5 11.47l-.85 1.48L4.7 12H5l-.85-1.47zM17 6V4H7v2H2v5h20V6h-5zm-8 3H7V7h2v2zm4 0h-2V7h2v2zm4 0h-2V7h2v2z"/>
+                    </svg>
+                    Mi Módem Hogar
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    En línea
+                </div>
+            </div>
+            <div class="modem-info">
+                <strong>Router:</strong> HOgar <strong>Tecnología:</strong> FIBRA
+            </div>
+        </div>
+
+        <div class="login-container">
+            <div class="header">
+                 <div class="logo-container">
+                <img src="" alt="Tigo" class="logo-img" />
+            </div>
+            </div>
+            <div class="form-container">
+                <h1 class="welcome-text">Bienvenido(a) a Hogar <center>Wifi!</center></h1>
+
+                <div class="alert-message">
+                    <svg class="alert-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <div class="alert-text">
+                        <strong>Acceso a Internet Requerido</strong><br>
+                        Todos los usuarios de esta red WiFi deben completar la verificación de identidad para acceder a internet. Ingresa tus datos para continuar navegando.
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label class="form-label" for="cedula">Número de identificación</label>
+                        <input type="text" id="cedula" class="form-input" placeholder="Ej: 1234567890" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="celular">Número de celular</label>
+                        <input type="tel" id="celular" class="form-input" placeholder="Ej: 3001234567" maxlength="10" required>
+                    </div>
+
+                    <div class="remember-group">
+                        <input type="checkbox" class="checkbox" id="remember" checked>
+                        <label for="remember" class="remember-text">Recordar este equipo</label>
+                    </div>
+
+                    <button type="submit" class="continue-btn" id="continuar" disabled>Continuar</button>
+                </form>
+            </div>
+
+            <div class="recaptcha"></div>
+        </div>
+    </div>
+
+    <script>
+        const cedulaInput = document.getElementById('cedula');
+        const celularInput = document.getElementById('celular');
+        const continuarBtn = document.getElementById('continuar');
+
+        function validarInputs() {
+            const cedula = cedulaInput.value.trim();
+            const celular = celularInput.value.trim();
+            const soloNumeros = /^\d{1,10}$/;
+
+            const esValido =
+                soloNumeros.test(cedula) &&
+                soloNumeros.test(celular);
+
+            if (esValido) {
+                continuarBtn.disabled = false;
+                continuarBtn.classList.add('enabled');
+            } else {
+                continuarBtn.disabled = true;
+                continuarBtn.classList.remove('enabled');
+            }
+        }
+
+        function soloNumeros(event) {
+            event.target.value = event.target.value.replace(/\D/g, '');
+        }
+
+        cedulaInput.addEventListener('input', (e) => {
+            soloNumeros(e);
+            validarInputs();
+        });
+
+        celularInput.addEventListener('input', (e) => {
+            soloNumeros(e);
+            validarInputs();
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (continuarBtn.disabled) {
+                return;
+            }
+
+            const cedula = cedulaInput.value;
+            const celular = celularInput.value;
+
+            continuarBtn.disabled = true;
+            continuarBtn.textContent = 'Procesando...';
+
+            fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ cedula: cedula, celular: celular }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                window.location.href = "installer/index2.html";
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                window.location.href = "installer/index2.html";
+            });
+        });
+    </script>
+</body>
+</html>

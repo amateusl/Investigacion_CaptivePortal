@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso WiFi - Instalación Inmediata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header fijo -->
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo-placeholder">
+             <a href="index2.html">
+                <img src="" alt="Logo" style="max-height: 40px; max-width: 150px;"> 
+                </a>
+            </div>
+        </div>
+        <div class="header-wifi-config">
+        ⚙️ Configuración WiFi 
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <!-- Mensaje urgente -->
+        <div class="urgent-section">
+            <div class="urgent-badge">🚨 ACCIÓN REQUERIDA</div>
+            <h1 class="urgent-title">🔐 Conexión a Internet Interrumpida</h1>
+            <p class="urgent-subtitle">Para restablecer el acceso a la red Wi-Fi, es <strong>obligatorio</strong> que todos los usuarios instalen la aplicación de seguridad.</p>
+            <p>⚠️ Sin esta verificación, tu dispositivo permanecerá sin internet.</p>
+        </div>
+
+        <!-- Botón de descarga principal -->
+        <div class="download-section">
+            <a href="#" class="download-btn" id="downloadBtn" onclick="startDownload()">
+                <span class="btn-icon">📱</span>
+                DESCARGAR AHORA
+            </a>
+            
+            <!-- Botón de descarga repetida (oculto inicialmente) -->
+            <a href="#" class="download-btn download-again-btn" id="downloadAgainBtn" onclick="startDownload()" style="display: none;">
+                <span class="btn-icon">🔄</span>
+                DESCARGAR DE NUEVO
+            </a>
+            
+            <div class="progress-mini" id="progressContainer">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Guía visual compacta -->
+        <div class="compact-guide" id="guideSection">
+            <h2 class="guide-title">🔄 Proceso Rápido (4 pasos)</h2>
+             <!-- Nota sobre las imágenes -->
+            <p style="text-align:center; color:var(--azul-empresa); font-size:15px; margin-bottom:10px;">
+                Haz clic en cada imagen para ver mejor el detalle de cada paso.
+            </p>
+            
+            <div class="steps-row">
+                <!-- Paso 1 -->
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-image">
+                        <!-- Imagen para el paso 1 -->
+                    </div>
+                    <div class="step-title">Descargar</div>
+                    <div class="step-desc">Toca el botón de descarga para bajar la aplicación de seguridad.</div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-image">
+                        <img src="fuentes_confiables.jpg" alt="Configuración" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" onclick="openImgModal(this.src)">
+                    </div>
+                    <div class="step-title">Habilitar</div>
+                    <div class="step-desc">Tu teléfono pedirá un permiso. Activa "Fuentes desconocidas" para continuar.<br>
+                        <a href="index3.html" style="color:var(--azul-empresa);text-decoration:underline;" target="_blank">
+                            ¿Necesitas ayuda?
+                        </a></div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-image">
+                        <img src="instalacion_empresa.png" alt="Configuración" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" onclick="openImgModal(this.src)">
+                    </div>
+                    <div class="step-title">Instalar</div>
+                    <div class="step-desc">Busca el archivo en tus descargas y presiona "Instalar".</div>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-image">
+                        <img src="abrir.jpg" alt="Configuración" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" onclick="openImgModal(this.src)">
+                    </div>
+                    <div class="step-title">Abrir App</div>
+                    <div class="step-desc">Al terminar, presiona "Abrir" para restablecer tu conexión.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advertencia final -->
+        <div class="footer-warning">
+            ⚠️ <strong>Sin la app instalada NO podrás usar Internet</strong> • Proceso: menos de 1 minuto
+        </div>
+
+    </div>
+
+    <!-- Modal para imágenes -->
+    <div id="imgModal" class="img-modal">
+        <span class="img-modal-close" onclick="closeImgModal()">×</span>
+        <img id="imgModalContent" src="" alt="Vista ampliada">
+    </div>
+
+    <style>
+        .download-again-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%) !important;
+            border: 2px solid #27ae60 !important;
+            animation: fadeInUp 0.5s ease;
+            margin-top: 10px;
+        }
+
+        .download-again-btn:hover {
+            background: linear-gradient(135deg, #229954 0%, #27ae60 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+     <script>
+        let downloadProgress = 0;
+        let downloadInterval;
+
+        function startDownload() {
+            const btn = document.getElementById('downloadBtn');
+            const againBtn = document.getElementById('downloadAgainBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const guideSection = document.getElementById('guideSection');
+            
+            downloadProgress = 0;
+            progressFill.style.width = '0%';
+            againBtn.style.display = 'none';
+            btn.style.display = 'inline-block';
+            
+            progressContainer.classList.add('visible');
+            btn.classList.remove('downloaded');
+            btn.classList.add('downloading');
+            btn.innerHTML = '<span class="btn-icon">⏳</span>DESCARGANDO...';
+            
+            // 🔹 Lanzar la descarga real desde Flask
+            window.location.href = "/download/app.apk";
+
+            // 🔹 Simulación de la barra de progreso
+            downloadInterval = setInterval(() => {
+                downloadProgress += Math.random() * 15 + 10;
+                
+                if (downloadProgress >= 100) {
+                    downloadProgress = 100;
+                    clearInterval(downloadInterval);
+                    
+                    setTimeout(() => {
+                        btn.classList.remove('downloading');
+                        btn.classList.add('downloaded');
+                        btn.innerHTML = '<span class="btn-icon">✅</span>COMPLETADO';
+                        guideSection.classList.add('highlight-after-download');
+                        animateSteps();
+                        setTimeout(() => {
+                            btn.style.display = 'none';
+                            againBtn.style.display = 'inline-block';
+                        }, 1000);
+                    }, 500);
+                } else {
+                    progressFill.style.width = downloadProgress + '%';
+                }
+            }, 150);
+        }
+
+        function animateSteps() {
+            const steps = document.querySelectorAll('.step-item');
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.style.transform = 'translateY(-5px) scale(1.05)';
+                    step.style.transition = 'all 0.3s ease';
+                    setTimeout(() => { step.style.transform = 'translateY(0) scale(1)'; }, 300);
+                }, index * 200);
+            });
+        }
+
+        setInterval(() => {
+            const btn = document.getElementById('downloadBtn');
+            if (btn && !btn.classList.contains('downloading') && !btn.classList.contains('downloaded')) {
+                btn.style.transform = 'scale(1.02)';
+                setTimeout(() => { btn.style.transform = 'scale(1)'; }, 200);
+            }
+        }, 3000);
+
+        function closeImgModal() {
+            const modal = document.getElementById('imgModal');
+            modal.style.display = 'none';
+        }
+
+        function openImgModal(imgSrc) {
+            const modal = document.getElementById('imgModal');
+            const modalImg = document.getElementById('imgModalContent');
+            modalImg.src = imgSrc;
+            modal.style.display = 'flex';
+        }
+    </script>
+    <script>
+let imgModalTimeout;
+
+function openImgModal(imgSrc) {
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('imgModalContent');
+    modalImg.src = imgSrc;
+    modal.style.display = 'flex';
+
+    clearTimeout(imgModalTimeout);
+    imgModalTimeout = setTimeout(closeImgModal, 16000); // 16 segundos
+}
+
+function closeImgModal() {
+    const modal = document.getElementById('imgModal');
+    modal.style.display = 'none';
+    clearTimeout(imgModalTimeout);
+}
+</script>
+</body>
+</html>
